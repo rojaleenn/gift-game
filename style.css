@@ -1,0 +1,309 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e7, #d6f0ff);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+}
+
+.title {
+    color: #ff6fa5;
+    font-size: 40px;
+    text-shadow: 2px 2px 10px white;
+}
+
+.startBtn {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: #aee6ff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.startBtn:hover {
+    transform: scale(1.1);
+    background: #ffc0cb;
+}
+/* Cinematic fade in */
+body {
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Floating hearts */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+/* Game Board */
+.game-board {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(5, 80px);
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Card */
+.card {
+    width: 80px;
+    height: 80px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flip .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    background: #ffd6e7;
+}
+
+.card-back {
+    background: white;
+    transform: rotateY(180deg);
+}
+/* TIME TRAVEL SCREEN */
+
+#timeTravel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg,#ffd6ec,#e0c3fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+  z-index: 999;
+}
+
+#timeTravel.active {
+  opacity: 1;
+}
+@keyframes rewind {
+  0% { transform: scale(1); filter: blur(0); }
+  50% { transform: scale(1.1); filter: blur(4px); }
+  100% { transform: scale(1); filter: blur(0); }
+}
+/* Time Travel Screen */
+#timeTravel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: black;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2rem;
+    letter-spacing: 2px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 999;
+}
+
+#timeTravel.active {
+    opacity: 1;
+}
+#timeDisplay {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    color: #ffb6d9;
+    font-family: monospace;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+#sentenceText {
+    font-size: 1.6rem;
+    color: #ff7eb9;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    transition: all 0.5s ease;
+}
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.card {
+    width: 80px;
+    height: 80px;
+    background: #ffd6ec;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped {
+    background: #fff;
+    transform: rotateY(180deg);
+}
+/* Gift Scene */
+#giftScene {
+    position: fixed;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(180deg,#ffe6f2,#ffd6ec);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 998;
+}
+
+#giftScene.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.giftBox {
+    font-size: 70px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.giftText {
+    margin-top: 15px;
+    color: #ff6fa5;
+    font-size: 1.4rem;
+}
+
+.dragon {
+    font-size: 80px;
+    margin-top: 20px;
+
+    opacity: 0;
+    transform: scale(0.6);
+
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+.dragon.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Ending Scene */
+#endingScene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: black;
+    color: #00ffe1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 2rem;
+    font-family: monospace;
+    letter-spacing: 3px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease;
+    z-index: 9999;
+}
+
+#endingScene.active {
+    opacity: 1;
+}
